@@ -1,0 +1,72 @@
+{
+  "case_id": "example-cleaning-001",
+  "title": "Synthetic interface demonstration",
+  "cleaning_work_order": "Repair storage encoding, convert concentration to mg/L using the dictionary, apply QC bounds, preserve censored and invalid values as unavailable, and remove only exact duplicate cleaned rows.",
+  "data": {
+    "records": [
+      {
+        "sample_id": "S1",
+        "batch": "B1",
+        "concentration": "1.5 Âµg/mL"
+      },
+      {
+        "sample_id": "S2",
+        "batch": "B1",
+        "concentration": "500 ng/mL"
+      },
+      {
+        "sample_id": "S2",
+        "batch": "B1",
+        "concentration": "500 ng/mL"
+      },
+      {
+        "sample_id": "S3",
+        "batch": "B2",
+        "concentration": "ND"
+      },
+      {
+        "sample_id": "S4",
+        "batch": "B2",
+        "concentration": "-999"
+      },
+      {
+        "sample_id": "S5",
+        "batch": "B2",
+        "concentration": "12 mg/L"
+      },
+      {
+        "sample_id": "S6",
+        "batch": "B2",
+        "concentration": "<0.05 mg/L"
+      }
+    ]
+  },
+  "dictionary": [
+    {
+      "field": "sample_id",
+      "description": "Stable sample identifier",
+      "primary_key": true
+    },
+    {
+      "field": "batch",
+      "description": "Analytical batch"
+    },
+    {
+      "field": "concentration",
+      "description": "Analyte concentration",
+      "target_unit": "mg/L",
+      "min": 0,
+      "max": 10,
+      "qc_rule_id": "QC-CONC-01",
+      "missing_codes": ["NA", "ND", "-999"]
+    }
+  ],
+  "output_contract": {
+    "case_id": "string",
+    "status": "complete or partial",
+    "cleaned_records": "array of cleaned records",
+    "quality_report": "field-level counts and duplicate report",
+    "change_records": "every transformation and QC flag",
+    "limitations": "unresolved issues"
+  }
+}
